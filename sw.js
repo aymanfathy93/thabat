@@ -1,4 +1,4 @@
-var V = 'thabat-1', FILES = ['./', 'index.html', 'style.css', 'config.js', 'stats.js', 'charts.js', 'report.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'badge.png', 'xlsx.mini.min.js', 'f-arabic-400.woff2', 'f-arabic-500.woff2', 'f-arabic-700.woff2', 'f-latin-400.woff2', 'f-latin-500.woff2', 'f-latin-700.woff2'];
+var V = 'thabat-2', FILES = ['./', 'index.html', 'style.css', 'config.js', 'stats.js', 'charts.js', 'report.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'badge.png', 'xlsx.mini.min.js', 'f-arabic-400.woff2', 'f-arabic-500.woff2', 'f-arabic-700.woff2', 'f-latin-400.woff2', 'f-latin-500.woff2', 'f-latin-700.woff2'];
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== V; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) { // الشبكة أولًا ثم النسخة المحفوظة
